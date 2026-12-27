@@ -1,0 +1,34 @@
+{
+  "yieldTrends": [
+    { "season": "2023", "wheat": 16.4, "rice": 20.1, "soybean": 8.2, "cotton": 7.6, "benchmark": 15.0 },
+    { "season": "2024", "wheat": 17.6, "rice": 21.4, "soybean": 9.1, "cotton": 8.4, "benchmark": 15.8 },
+    { "season": "2025", "wheat": 18.5, "rice": 22.8, "soybean": 9.6, "cotton": 9.0, "benchmark": 16.4 },
+    { "season": "2026", "wheat": 19.4, "rice": 23.5, "soybean": 9.8, "cotton": 9.4, "benchmark": 16.9 }
+  ],
+  "harvestHistory": [
+    {
+      "id": "hv_g1",
+      "farmId": "farm_guntur_01",
+      "year": 2025,
+      "season": "Kharif",
+      "crop": "Cotton",
+      "areaAcres": 6.2,
+      "totalQuintals": 55.8,
+      "yieldQPerAcre": 9.0,
+      "moisturePct": 11.0,
+      "revenueInr": 389000
+    },
+    {
+      "id": "hv_n1",
+      "farmId": "farm_nashik_02",
+      "year": 2026,
+      "season": "Rabi",
+      "crop": "Wheat",
+      "areaAcres": 8.4,
+      "totalQuintals": 156.2,
+      "yieldQPerAcre": 18.6,
+      "moisturePct": 12.0,
+      "revenueInr": 378785
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "locationLabel": "Sample Regional Profile — Nashik, MH",
+  "currentTempC": 27,
+  "feelsLikeC": 26,
+  "humidityPct": 48,
+  "rainfallLast24hMm": 0.0,
+  "windSpeedKmh": 11,
+  "evapotranspirationMm": 3.8,
+  "condition": "Partly Cloudy",
+  "forecast7Day": [
+    { "date": "2026-12-26", "dayLabel": "Today", "condition": "Partly Cloudy", "tempMinC": 13, "tempMaxC": 27, "rainProbPct": 10, "rainMm": 0, "humidityPct": 48, "windKmh": 11 },
+    { "date": "2026-12-27", "dayLabel": "Sun", "condition": "Clear", "tempMinC": 12, "tempMaxC": 28, "rainProbPct": 5, "rainMm": 0, "humidityPct": 44, "windKmh": 9 },
+    { "date": "2026-12-28", "dayLabel": "Mon", "condition": "Clear", "tempMinC": 13, "tempMaxC": 29, "rainProbPct": 5, "rainMm": 0, "humidityPct": 42, "windKmh": 10 },
+    { "date": "2026-12-29", "dayLabel": "Tue", "condition": "Partly Cloudy", "tempMinC": 14, "tempMaxC": 28, "rainProbPct": 15, "rainMm": 0, "humidityPct": 51, "windKmh": 13 },
+    { "date": "2026-12-30", "dayLabel": "Wed", "condition": "Light Rain", "tempMinC": 15, "tempMaxC": 25, "rainProbPct": 55, "rainMm": 4.2, "humidityPct": 68, "windKmh": 16 },
+    { "date": "2026-12-31", "dayLabel": "Thu", "condition": "Overcast", "tempMinC": 14, "tempMaxC": 24, "rainProbPct": 35, "rainMm": 1.5, "humidityPct": 64, "windKmh": 14 },
+    { "date": "2027-01-01", "dayLabel": "Fri", "condition": "Clear", "tempMinC": 12, "tempMaxC": 26, "rainProbPct": 8, "rainMm": 0, "humidityPct": 47, "windKmh": 10 }
+  ],
+  "rainfallHistory": [
+    { "month": "Jan", "currentMm": 4, "historicalAvgMm": 6 },
+    { "month": "Feb", "currentMm": 2, "historicalAvgMm": 3 },
+    { "month": "Mar", "currentMm": 0, "historicalAvgMm": 4 },
+    { "month": "Apr", "currentMm": 6, "historicalAvgMm": 8 },
+    { "month": "May", "currentMm": 18, "historicalAvgMm": 22 },
+    { "month": "Jun", "currentMm": 132, "historicalAvgMm": 148 },
+    { "month": "Jul", "currentMm": 246, "historicalAvgMm": 220 },
+    { "month": "Aug", "currentMm": 164, "historicalAvgMm": 175 },
+    { "month": "Sep", "currentMm": 148, "historicalAvgMm": 132 },
+    { "month": "Oct", "currentMm": 42, "historicalAvgMm": 58 },
+    { "month": "Nov", "currentMm": 12, "historicalAvgMm": 18 },
+    { "month": "Dec", "currentMm": 2, "historicalAvgMm": 6 }
+  ],
+  "alerts": [
+    {
+      "id": "wa_1",
+      "severity": "Watch",
+      "title": "Passing light winter showers expected (30 Dec)",
+      "summary": "Illustrative forecast indicates 4–6 mm light rain and higher morning humidity next Wednesday.",
+      "recommendedAction": "Complete foliar sprays before Tuesday evening and pause planned Wednesday irrigation.",
+      "validUntil": "2026-12-31"
+    },
+    {
+      "id": "wa_2",
+      "severity": "Advisory",
+      "title": "Cool morning dew window for onion nursery & bulbs",
+      "summary": "Night temperatures around 12–13°C paired with humidity above 60% may raise fungal leaf-spot risk.",
+      "recommendedAction": "Prefer morning drip scheduling rather than late-evening overhead watering.",
+      "validUntil": "2027-01-02"
+    }
+  ],
+  "isIllustrative": true
+}

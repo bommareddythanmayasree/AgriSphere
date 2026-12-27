@@ -1,0 +1,199 @@
+/*
+ * AgriSphere — Living Farm Design Preview (Strictly Scoped!)
+ * ---------------------------------------------------------
+ * Every selector lives under `.living-farm-preview` so ZERO styles
+ * leak into production routes (`/`, `/farms`, `/crop-health`, etc.).
+ */
+
+.living-farm-preview {
+  --lf-glass-bg: rgba(255, 255, 255, 0.78);
+  --lf-glass-bg-strong: rgba(255, 255, 255, 0.88);
+  --lf-glass-bg-tint: rgba(236, 248, 240, 0.74);
+  --lf-glass-dark: rgba(8, 46, 31, 0.78);
+  --lf-glass-border: rgba(255, 255, 255, 0.72);
+  --lf-glass-emerald-border: rgba(16, 120, 74, 0.16);
+  --lf-shadow-card:
+    0 12px 32px -12px rgba(7, 46, 30, 0.18),
+    0 2px 8px -2px rgba(7, 46, 30, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --lf-shadow-card-hover:
+    0 18px 40px -12px rgba(7, 46, 30, 0.24),
+    0 4px 12px -2px rgba(7, 46, 30, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Re-theme standard Card / bg-card surfaces inside reused modules into crisp glass! */
+.living-farm-preview .lf-content-stage .bg-card,
+.living-farm-preview .lf-glass-card {
+  background-color: var(--lf-glass-bg);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  border-color: var(--lf-glass-border);
+  box-shadow: var(--lf-shadow-card);
+}
+
+.living-farm-preview .lf-glass-card-strong {
+  background-color: var(--lf-glass-bg-strong);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow: var(--lf-shadow-card);
+}
+
+.living-farm-preview .lf-glass-dark {
+  background: linear-gradient(135deg, rgba(6, 44, 30, 0.86) 0%, rgba(12, 68, 46, 0.74) 100%);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  border: 1px solid rgba(167, 243, 208, 0.25);
+  box-shadow:
+    0 18px 44px -16px rgba(4, 28, 18, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.living-farm-preview .lf-content-stage .bg-card:hover {
+  box-shadow: var(--lf-shadow-card-hover);
+}
+
+/* Fallback solid surface when backdrop-filter is unavailable */
+@supports not ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+  .living-farm-preview .lf-content-stage .bg-card,
+  .living-farm-preview .lf-glass-card,
+  .living-farm-preview .lf-glass-card-strong {
+    background-color: rgba(255, 255, 255, 0.96);
+  }
+}
+
+/* Make reused module backgrounds softly translucent over the Living Farm backdrop */
+.living-farm-preview .lf-content-stage .bg-background {
+  background-color: rgba(247, 252, 248, 0.68);
+}
+
+/* Keep form controls crisp and readable */
+.living-farm-preview .lf-content-stage input,
+.living-farm-preview .lf-content-stage textarea,
+.living-farm-preview .lf-content-stage select {
+  background-color: rgba(255, 255, 255, 0.92);
+}
+
+/* Dark-green rich emerald sidebar */
+.living-farm-preview .lf-sidebar {
+  background:
+    radial-gradient(circle at 20% 96%, rgba(110, 231, 140, 0.22) 0%, transparent 45%),
+    linear-gradient(180deg, #052e20 0%, #073827 48%, #042519 100%);
+  border-right: 1px solid rgba(167, 243, 208, 0.14);
+  box-shadow: 6px 0 32px -12px rgba(4, 24, 16, 0.45);
+}
+
+.living-farm-preview .lf-nav-active {
+  background: linear-gradient(90deg, #bef264 0%, #4ade80 65%, rgba(34, 197, 94, 0.65) 100%);
+  color: #052e20;
+  box-shadow:
+    0 6px 20px -6px rgba(132, 204, 22, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+/* Top header bar subtle glass */
+.living-farm-preview .lf-topbar {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 4px 24px -14px rgba(7, 46, 30, 0.16);
+}
+
+/* ---- Compositor-only Environmental Animations (transform & opacity ONLY) ---- */
+@keyframes lf-cloud-drift-slow {
+  0% { transform: translate3d(-12%, 0, 0); }
+  100% { transform: translate3d(112%, 0, 0); }
+}
+
+@keyframes lf-cloud-drift-med {
+  0% { transform: translate3d(-18%, 0, 0); }
+  100% { transform: translate3d(118%, 0, 0); }
+}
+
+@keyframes lf-sun-pulse {
+  0%, 100% { opacity: 0.48; transform: scale(1) translate3d(0, 0, 0); }
+  50% { opacity: 0.72; transform: scale(1.06) translate3d(1%, 1%, 0); }
+}
+
+@keyframes lf-crop-sway {
+  0%, 100% { transform: rotate(-1.6deg) skewX(-1deg); }
+  50% { transform: rotate(2.1deg) skewX(1.4deg); }
+}
+
+@keyframes lf-crop-sway-alt {
+  0%, 100% { transform: rotate(1.8deg) skewX(1.2deg); }
+  50% { transform: rotate(-1.9deg) skewX(-1.3deg); }
+}
+
+@keyframes lf-water-flow {
+  0% { transform: translate3d(-40%, 0, 0); opacity: 0.25; }
+  50% { opacity: 0.62; }
+  100% { transform: translate3d(110%, 0, 0); opacity: 0.22; }
+}
+
+@keyframes lf-bird-glide {
+  0% { transform: translate3d(-8vw, 0, 0) scale(0.88); opacity: 0; }
+  10% { opacity: 0.55; }
+  50% { transform: translate3d(48vw, -12px, 0) scale(1); opacity: 0.62; }
+  90% { opacity: 0.5; }
+  100% { transform: translate3d(108vw, 6px, 0) scale(0.82); opacity: 0; }
+}
+
+@keyframes lf-wing-flap {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.35); }
+}
+
+/* Default static; opt in to ambient motion ONLY when user has no reduced-motion pref AND not paused */
+@media (prefers-reduced-motion: no-preference) {
+  .living-farm-preview[data-motion="running"] .lf-cloud-1 {
+    animation: lf-cloud-drift-slow 72s linear infinite;
+  }
+  .living-farm-preview[data-motion="running"] .lf-cloud-2 {
+    animation: lf-cloud-drift-med 56s linear -22s infinite;
+  }
+  .living-farm-preview[data-motion="running"] .lf-cloud-3 {
+    animation: lf-cloud-drift-slow 88s linear -45s infinite;
+  }
+  .living-farm-preview[data-motion="running"] .lf-sun-rays {
+    animation: lf-sun-pulse 14s ease-in-out infinite;
+  }
+  .living-farm-preview[data-motion="running"] .lf-crop-sway {
+    transform-origin: bottom center;
+    animation: lf-crop-sway 5.2s ease-in-out infinite;
+  }
+  .living-farm-preview[data-motion="running"] .lf-crop-sway-alt {
+    transform-origin: bottom center;
+    animation: lf-crop-sway-alt 6.4s ease-in-out infinite;
+  }
+  .living-farm-preview[data-motion="running"] .lf-water-shimmer {
+    animation: lf-water-flow 9.5s ease-in-out infinite;
+  }
+  .living-farm-preview[data-motion="running"] .lf-bird-1 {
+    animation: lf-bird-glide 38s linear -6s infinite;
+  }
+  .living-farm-preview[data-motion="running"] .lf-bird-2 {
+    animation: lf-bird-glide 46s linear -24s infinite;
+  }
+  .living-farm-preview[data-motion="running"] .lf-wing {
+    transform-origin: center;
+    animation: lf-wing-flap 1.15s ease-in-out infinite;
+  }
+}
+
+/* Nice emerald scrollbars inside the preview */
+.living-farm-preview ::-webkit-scrollbar-thumb {
+  background: rgba(16, 102, 65, 0.28);
+}
+.living-farm-preview ::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 102, 65, 0.48);
+}
+
+/* Subtle glowing border pulse on the hero farm boundary map badge */
+.living-farm-preview .lf-hero-glow {
+  box-shadow: 0 0 0 1px rgba(134, 239, 172, 0.35), 0 0 28px -8px rgba(74, 222, 128, 0.45);
+}

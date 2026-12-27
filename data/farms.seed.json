@@ -1,0 +1,96 @@
+[
+  {
+    "id": "farm_guntur_01",
+    "name": "Lakshmi Green Farm",
+    "village": "Pedavadlapudi",
+    "district": "Guntur",
+    "state": "Andhra Pradesh",
+    "totalAreaAcres": 6.28,
+    "soilType": "Black Cotton (Regur)",
+    "primaryIrrigation": "Drip",
+    "waterSource": "Borewell & Canal Belt",
+    "center": { "lng": 80.620794, "lat": 16.39785 },
+    "boundary": [
+      { "lng": 80.619953, "lat": 16.398665 },
+      { "lng": 80.620768, "lat": 16.398582 },
+      { "lng": 80.621797, "lat": 16.397718 },
+      { "lng": 80.621454, "lat": 16.396977 },
+      { "lng": 80.619996, "lat": 16.397306 }
+    ],
+    "primaryCrop": "Cotton",
+    "primaryVariety": "RCH-659",
+    "season": "Kharif",
+    "sowingDate": "2026-08-20",
+    "expectedHarvestDate": "2027-01-28",
+    "growthStage": "Flowering",
+    "cropCondition": "Watch",
+    "waterStatusPct": 44,
+    "fields": [],
+    "history": [
+      {
+        "id": "hist_g1",
+        "date": "2026-12-15",
+        "season": "Kharif",
+        "year": 2026,
+        "title": "Sample farm check logged",
+        "description": "Flowering stage active across the full farm boundary in the Pedavadlapudi agricultural belt (illustrative demo data).",
+        "type": "Note"
+      },
+      {
+        "id": "hist_g2",
+        "date": "2026-08-20",
+        "season": "Kharif",
+        "year": 2026,
+        "title": "Cotton sowing recorded",
+        "description": "Sowed RCH-659 across the unified farm boundary (no separate sub-fields created).",
+        "type": "Input"
+      }
+    ],
+    "establishedYear": 2018,
+    "isSample": true,
+    "createdAt": "2026-01-10T09:00:00Z",
+    "updatedAt": "2026-12-20T14:30:00Z"
+  },
+  {
+    "id": "farm_nashik_02",
+    "name": "Sahyadri Farm",
+    "village": "Pimpalgaon Baswant",
+    "district": "Nashik",
+    "state": "Maharashtra",
+    "totalAreaAcres": 8.4,
+    "soilType": "Black Cotton (Regur)",
+    "primaryIrrigation": "Drip",
+    "waterSource": "Farm Pond & Borewell",
+    "center": { "lng": 73.9876, "lat": 20.1684 },
+    "boundary": [
+      { "lng": 73.9862, "lat": 20.1695 },
+      { "lng": 73.9889, "lat": 20.1694 },
+      { "lng": 73.9891, "lat": 20.1674 },
+      { "lng": 73.9864, "lat": 20.1673 }
+    ],
+    "primaryCrop": "Wheat",
+    "primaryVariety": "HD-2967",
+    "season": "Rabi",
+    "sowingDate": "2026-11-08",
+    "expectedHarvestDate": "2027-03-14",
+    "growthStage": "Vegetative",
+    "cropCondition": "Healthy",
+    "waterStatusPct": 68,
+    "fields": [],
+    "history": [
+      {
+        "id": "hist_n1",
+        "date": "2026-11-08",
+        "season": "Rabi",
+        "year": 2026,
+        "title": "Wheat sowing recorded",
+        "description": "Sowed HD-2967 across the unified farm boundary.",
+        "type": "Input"
+      }
+    ],
+    "establishedYear": 2016,
+    "isSample": true,
+    "createdAt": "2026-02-01T10:00:00Z",
+    "updatedAt": "2026-12-18T11:15:00Z"
+  }
+]

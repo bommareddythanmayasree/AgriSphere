@@ -1,0 +1,22 @@
+{
+  "referenceNote": "Illustrative sample mandi rates for UI demonstration only — NOT live Agmarknet or e-NAM feeds.",
+  "lastReferenceDate": "2026-12-26",
+  "prices": [
+    { "id": "mp_1", "commodity": "Wheat", "variety": "Sharbati", "mandi": "Sehore APMC", "district": "Sehore", "state": "Madhya Pradesh", "minInr": 2580, "modalInr": 2760, "maxInr": 2920, "unit": "₹/Quintal", "changePct": 1.8, "mspInr": 2425, "referenceDate": "2026-12-26" },
+    { "id": "mp_2", "commodity": "Wheat", "variety": "Lokwan", "mandi": "Lasalgaon", "district": "Nashik", "state": "Maharashtra", "minInr": 2490, "modalInr": 2610, "maxInr": 2740, "unit": "₹/Quintal", "changePct": 0.9, "mspInr": 2425, "referenceDate": "2026-12-26" },
+    { "id": "mp_3", "commodity": "Soybean", "variety": "Yellow", "mandi": "Indore Mandi", "district": "Indore", "state": "Madhya Pradesh", "minInr": 4380, "modalInr": 4620, "maxInr": 4840, "unit": "₹/Quintal", "changePct": -1.4, "mspInr": 4892, "referenceDate": "2026-12-26" },
+    { "id": "mp_4", "commodity": "Onion", "variety": "Red Pole", "mandi": "Lasalgaon", "district": "Nashik", "state": "Maharashtra", "minInr": 1450, "modalInr": 1820, "maxInr": 2180, "unit": "₹/Quintal", "changePct": 4.2, "mspInr": null, "referenceDate": "2026-12-26" },
+    { "id": "mp_5", "commodity": "Chickpea (Chana)", "variety": "Desi", "mandi": "Latur APMC", "district": "Latur", "state": "Maharashtra", "minInr": 5420, "modalInr": 5690, "maxInr": 5880, "unit": "₹/Quintal", "changePct": 1.1, "mspInr": 5650, "referenceDate": "2026-12-26" },
+    { "id": "mp_6", "commodity": "Cotton", "variety": "Medium Staple", "mandi": "Rajkot APMC", "district": "Rajkot", "state": "Gujarat", "minInr": 6750, "modalInr": 7080, "maxInr": 7320, "unit": "₹/Quintal", "changePct": -0.6, "mspInr": 7121, "referenceDate": "2026-12-26" },
+    { "id": "mp_7", "commodity": "Mustard", "variety": "Bold", "mandi": "Alwar Mandi", "district": "Alwar", "state": "Rajasthan", "minInr": 5640, "modalInr": 5910, "maxInr": 6120, "unit": "₹/Quintal", "changePct": 2.3, "mspInr": 5950, "referenceDate": "2026-12-26" },
+    { "id": "mp_8", "commodity": "Paddy", "variety": "PR-126", "mandi": "Khanna Mandi", "district": "Ludhiana", "state": "Punjab", "minInr": 2240, "modalInr": 2320, "maxInr": 2390, "unit": "₹/Quintal", "changePct": 0.4, "mspInr": 2300, "referenceDate": "2026-12-26" }
+  ],
+  "trends": [
+    { "date": "Jul", "wheat": 2440, "soybean": 4420, "cotton": 6980, "paddy": 2210, "mustard": 5420 },
+    { "date": "Aug", "wheat": 2490, "soybean": 4510, "cotton": 7120, "paddy": 2250, "mustard": 5510 },
+    { "date": "Sep", "wheat": 2520, "soybean": 4680, "cotton": 7040, "paddy": 2280, "mustard": 5620 },
+    { "date": "Oct", "wheat": 2560, "soybean": 4740, "cotton": 7180, "paddy": 2300, "mustard": 5740 },
+    { "date": "Nov", "wheat": 2610, "soybean": 4690, "cotton": 7120, "paddy": 2310, "mustard": 5820 },
+    { "date": "Dec", "wheat": 2685, "soybean": 4620, "cotton": 7080, "paddy": 2320, "mustard": 5910 }
+  ]
+}

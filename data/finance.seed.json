@@ -1,0 +1,84 @@
+[
+  {
+    "id": "led_g1",
+    "farmId": "farm_guntur_01",
+    "date": "2026-08-18",
+    "type": "expense",
+    "category": "Seeds",
+    "description": "Cotton RCH-659 seed packets (sample)",
+    "crop": "Cotton",
+    "amountInr": 12400,
+    "paymentMode": "UPI",
+    "isSample": true
+  },
+  {
+    "id": "led_g2",
+    "farmId": "farm_guntur_01",
+    "date": "2026-09-12",
+    "type": "expense",
+    "category": "Fertilizers",
+    "description": "Basal DAP & potash bags (sample)",
+    "crop": "Cotton",
+    "amountInr": 15600,
+    "paymentMode": "Cash",
+    "isSample": true
+  },
+  {
+    "id": "led_g3",
+    "farmId": "farm_guntur_01",
+    "date": "2026-11-05",
+    "type": "expense",
+    "category": "Labour",
+    "description": "Weeding and field work (sample)",
+    "crop": "Cotton",
+    "amountInr": 18500,
+    "paymentMode": "Cash",
+    "isSample": true
+  },
+  {
+    "id": "led_g4",
+    "farmId": "farm_guntur_01",
+    "date": "2026-11-28",
+    "type": "revenue",
+    "category": "Subsidy / Grant",
+    "description": "Farmer support installment (sample entry)",
+    "amountInr": 2000,
+    "paymentMode": "Bank Transfer",
+    "isSample": true
+  },
+  {
+    "id": "led_g5",
+    "farmId": "farm_guntur_01",
+    "date": "2026-12-10",
+    "type": "expense",
+    "category": "Irrigation & Power",
+    "description": "Borewell filter & electricity bill (sample)",
+    "amountInr": 4800,
+    "paymentMode": "UPI",
+    "isSample": true
+  },
+  {
+    "id": "led_n1",
+    "farmId": "farm_nashik_02",
+    "date": "2026-10-18",
+    "type": "revenue",
+    "category": "Crop Sale",
+    "description": "Last season soybean sale (sample)",
+    "crop": "Soybean",
+    "amountInr": 184000,
+    "paymentMode": "Bank Transfer",
+    "isSample": true
+  },
+  {
+    "id": "led_n2",
+    "farmId": "farm_nashik_02",
+    "date": "2026-11-08",
+    "type": "expense",
+    "category": "Seeds",
+    "description": "Wheat HD-2967 seed bags (sample)",
+    "crop": "Wheat",
+    "amountInr": 14200,
+    "paymentMode": "UPI",
+    "isSample": true
+  }
+]

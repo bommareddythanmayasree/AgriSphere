@@ -1,0 +1,39 @@
+[
+  {
+    "id": "act_g1",
+    "farmId": "farm_guntur_01",
+    "title": "Check soil wetness near plants (watering may be needed)",
+    "category": "Irrigation",
+    "dueDate": "2026-12-27",
+    "status": "Scheduled",
+    "priority": "High",
+    "notes": "Sample water indicator shows lower moisture across the farm."
+  },
+  {
+    "id": "act_g2",
+    "farmId": "farm_guntur_01",
+    "title": "Walk through flowering cotton & look for leaf spots",
+    "category": "Inspection",
+    "dueDate": "2026-12-28",
+    "status": "Scheduled",
+    "priority": "Medium"
+  },
+  {
+    "id": "act_g3",
+    "farmId": "farm_guntur_01",
+    "title": "Hold watering if light rain arrives on Wednesday",
+    "category": "Irrigation",
+    "dueDate": "2026-12-30",
+    "status": "Scheduled",
+    "priority": "Medium"
+  },
+  {
+    "id": "act_n1",
+    "farmId": "farm_nashik_02",
+    "title": "Check wheat crop growth & weed control",
+    "category": "Inspection",
+    "dueDate": "2026-12-28",
+    "status": "Scheduled",
+    "priority": "Low"
+  }
+]

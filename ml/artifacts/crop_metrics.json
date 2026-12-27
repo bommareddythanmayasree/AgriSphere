@@ -1,0 +1,27 @@
+{
+  "model": "RandomForestClassifier (scikit-learn)",
+  "dataset": "Public 22-crop recommendation dataset (Harvestify / Kaggle schema)",
+  "rows_total": 2200,
+  "rows_train": 1760,
+  "rows_test": 440,
+  "num_crops": 22,
+  "features": [
+    "N",
+    "P",
+    "K",
+    "temperature",
+    "humidity",
+    "ph",
+    "rainfall"
+  ],
+  "cv_5fold_accuracy_mean": 0.9926,
+  "cv_5fold_accuracy_std": 0.0061,
+  "test_top1_accuracy": 0.9932,
+  "test_top3_accuracy": 1.0,
+  "test_macro_f1": 0.9932,
+  "limitations": [
+    "Compact idealized 2,200-row dataset; high offline accuracy does NOT guarantee real-world field yield.",
+    "Assumes soil NPK (mg/kg or relative index), seasonal rainfall (mm), temperature (\u00b0C), humidity (%), and pH are measured \u2014 never invented.",
+    "Does not account for local market demand, seed availability, or irrigation reliability."
+  ]
+}

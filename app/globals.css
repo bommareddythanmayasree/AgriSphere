@@ -1,0 +1,638 @@
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-inter: "Inter", "Noto Sans Telugu", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-instrument-serif: "Instrument Serif", "Noto Sans Telugu", Georgia, "Times New Roman", serif;
+    --background: 42 26% 97%;
+    --foreground: 145 14% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 145 14% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 145 14% 13%;
+    --primary: 150 42% 22%;
+    --primary-foreground: 40 30% 98%;
+    --secondary: 105 18% 92%;
+    --secondary-foreground: 145 22% 20%;
+    --muted: 42 18% 93%;
+    --muted-foreground: 140 8% 38%;
+    --accent: 112 19% 90%;
+    --accent-foreground: 150 38% 18%;
+    --destructive: 8 62% 44%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 42 16% 87%;
+    --input: 42 16% 84%;
+    --ring: 150 42% 26%;
+    --radius: 0.625rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(42 14% 80%);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(140 12% 65%);
+}
+
+/* MapLibre polish */
+.maplibregl-ctrl-group {
+  border: 1px solid hsl(42 16% 86%) !important;
+  box-shadow: 0 1px 2px rgba(20, 44, 32, 0.06) !important;
+  border-radius: 0.5rem !important;
+  overflow: hidden;
+}
+
+.maplibregl-popup-content {
+  border-radius: 0.625rem !important;
+  border: 1px solid hsl(42 16% 87%) !important;
+  box-shadow: 0 8px 24px rgba(20, 44, 32, 0.1) !important;
+  padding: 10px 12px !important;
+  font-family: var(--font-inter), system-ui, sans-serif !important;
+}
+
+/* Gentle, restrained agricultural motion */
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes gentleDrift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(5px); }
+}
+
+@keyframes rainFall {
+  0% { transform: translateY(-3px); opacity: 0.25; }
+  50% { opacity: 0.9; }
+  100% { transform: translateY(6px); opacity: 0.15; }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 4.2s ease-in-out infinite;
+}
+
+.animate-gentle-drift {
+  animation: gentleDrift 5.5s ease-in-out infinite;
+}
+
+.animate-rain-fall {
+  animation: rainFall 1.8s ease-in-out infinite;
+}
+
+/*
+ * AgriSphere — Living Farm Design System (Production + Preview)
+ * -------------------------------------------------------------
+ * Scoped to `.living-farm-shell` (production app) and `.living-farm-preview`
+ * (preserved /preview staging routes) for glassmorphism surfaces, emerald
+ * sidebar navigation, and compositor-only ambient agricultural motion.
+ */
+.living-farm-shell,
+.living-farm-preview {
+  --lf-glass-bg: rgba(255, 255, 255, 0.78);
+  --lf-glass-bg-strong: rgba(255, 255, 255, 0.88);
+  --lf-glass-bg-tint: rgba(236, 248, 240, 0.74);
+  --lf-glass-dark: rgba(8, 46, 31, 0.78);
+  --lf-glass-border: rgba(255, 255, 255, 0.72);
+  --lf-glass-emerald-border: rgba(16, 120, 74, 0.16);
+  --lf-shadow-card:
+    0 12px 32px -12px rgba(7, 46, 30, 0.18),
+    0 2px 8px -2px rgba(7, 46, 30, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --lf-shadow-card-hover:
+    0 18px 40px -12px rgba(7, 46, 30, 0.24),
+    0 4px 12px -2px rgba(7, 46, 30, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  position: relative;
+  min-height: 100vh;
+}
+
+.living-farm-shell .lf-content-stage .bg-card,
+.living-farm-shell .lf-glass-card,
+.living-farm-preview .lf-content-stage .bg-card,
+.living-farm-preview .lf-glass-card {
+  background-color: var(--lf-glass-bg);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  border-color: var(--lf-glass-border);
+  box-shadow: var(--lf-shadow-card);
+}
+
+.living-farm-shell .lf-glass-card-strong,
+.living-farm-preview .lf-glass-card-strong {
+  background-color: var(--lf-glass-bg-strong);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow: var(--lf-shadow-card);
+}
+
+.living-farm-shell .lf-glass-dark,
+.living-farm-preview .lf-glass-dark {
+  background: linear-gradient(135deg, rgba(6, 44, 30, 0.86) 0%, rgba(12, 68, 46, 0.74) 100%);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  border: 1px solid rgba(167, 243, 208, 0.25);
+  box-shadow:
+    0 18px 44px -16px rgba(4, 28, 18, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.living-farm-shell .lf-content-stage .bg-card:hover,
+.living-farm-preview .lf-content-stage .bg-card:hover {
+  box-shadow: var(--lf-shadow-card-hover);
+}
+
+@supports not ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+  .living-farm-shell .lf-content-stage .bg-card,
+  .living-farm-shell .lf-glass-card,
+  .living-farm-shell .lf-glass-card-strong,
+  .living-farm-preview .lf-content-stage .bg-card,
+  .living-farm-preview .lf-glass-card,
+  .living-farm-preview .lf-glass-card-strong {
+    background-color: rgba(255, 255, 255, 0.96);
+  }
+}
+
+.living-farm-shell .lf-content-stage .bg-background,
+.living-farm-preview .lf-content-stage .bg-background {
+  background-color: rgba(247, 252, 248, 0.68);
+}
+
+.living-farm-shell .lf-content-stage input,
+.living-farm-shell .lf-content-stage textarea,
+.living-farm-shell .lf-content-stage select,
+.living-farm-preview .lf-content-stage input,
+.living-farm-preview .lf-content-stage textarea,
+.living-farm-preview .lf-content-stage select {
+  background-color: rgba(255, 255, 255, 0.92);
+}
+
+.living-farm-shell .lf-sidebar,
+.living-farm-preview .lf-sidebar {
+  background: linear-gradient(180deg, #062519 0%, #052016 58%, #041911 100%);
+  border-right: 1px solid rgba(167, 243, 208, 0.12);
+  box-shadow: 6px 0 32px -12px rgba(4, 24, 16, 0.45);
+}
+
+.living-farm-shell .lf-nav-active,
+.living-farm-preview .lf-nav-active {
+  background: linear-gradient(90deg, #b8e36c 0%, #4ec97c 78%, rgba(45, 168, 96, 0.85) 100%);
+  color: #052518;
+  box-shadow:
+    0 5px 16px -6px rgba(78, 201, 124, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.48);
+}
+
+/* Smooth accordion expand/collapse for sidebar navigation groups */
+.lf-group-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+  opacity: 0;
+}
+
+.lf-group-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.lf-group-inner {
+  overflow: hidden;
+}
+
+/* Refined sidebar grass photograph reveal */
+.lf-grass-photo {
+  filter: saturate(0.95) contrast(1.04) brightness(0.88);
+  transition: opacity 700ms ease, transform 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle page entrance transition */
+@keyframes lf-page-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .living-farm-shell[data-motion="running"] .lf-page-enter,
+  .living-farm-preview[data-motion="running"] .lf-page-enter {
+    animation: lf-page-enter 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lf-group-panel {
+    transition: none;
+  }
+  .lf-grass-photo {
+    transition: none;
+  }
+}
+
+.living-farm-shell .lf-topbar,
+.living-farm-preview .lf-topbar {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 4px 24px -14px rgba(7, 46, 30, 0.16);
+}
+
+@keyframes lf-cloud-drift-slow {
+  0% { transform: translate3d(-12%, 0, 0); }
+  100% { transform: translate3d(112%, 0, 0); }
+}
+
+@keyframes lf-cloud-drift-med {
+  0% { transform: translate3d(-18%, 0, 0); }
+  100% { transform: translate3d(118%, 0, 0); }
+}
+
+@keyframes lf-sun-pulse {
+  0%, 100% { opacity: 0.48; transform: scale(1) translate3d(0, 0, 0); }
+  50% { opacity: 0.72; transform: scale(1.06) translate3d(1%, 1%, 0); }
+}
+
+@keyframes lf-crop-sway {
+  0%, 100% { transform: rotate(-1.6deg) skewX(-1deg); }
+  50% { transform: rotate(2.1deg) skewX(1.4deg); }
+}
+
+@keyframes lf-crop-sway-alt {
+  0%, 100% { transform: rotate(1.8deg) skewX(1.2deg); }
+  50% { transform: rotate(-1.9deg) skewX(-1.3deg); }
+}
+
+@keyframes lf-water-flow {
+  0% { transform: translate3d(-40%, 0, 0); opacity: 0.25; }
+  50% { opacity: 0.62; }
+  100% { transform: translate3d(110%, 0, 0); opacity: 0.22; }
+}
+
+@keyframes lf-bird-glide {
+  0% { transform: translate3d(-8vw, 0, 0) scale(0.88); opacity: 0; }
+  10% { opacity: 0.55; }
+  50% { transform: translate3d(48vw, -12px, 0) scale(1); opacity: 0.62; }
+  90% { opacity: 0.5; }
+  100% { transform: translate3d(108vw, 6px, 0) scale(0.82); opacity: 0; }
+}
+
+@keyframes lf-wing-flap {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.35); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .living-farm-shell[data-motion="running"] .lf-cloud-1,
+  .living-farm-preview[data-motion="running"] .lf-cloud-1 {
+    animation: lf-cloud-drift-slow 72s linear infinite;
+  }
+  .living-farm-shell[data-motion="running"] .lf-cloud-2,
+  .living-farm-preview[data-motion="running"] .lf-cloud-2 {
+    animation: lf-cloud-drift-med 56s linear -22s infinite;
+  }
+  .living-farm-shell[data-motion="running"] .lf-cloud-3,
+  .living-farm-preview[data-motion="running"] .lf-cloud-3 {
+    animation: lf-cloud-drift-slow 88s linear -45s infinite;
+  }
+  .living-farm-shell[data-motion="running"] .lf-sun-rays,
+  .living-farm-preview[data-motion="running"] .lf-sun-rays {
+    animation: lf-sun-pulse 14s ease-in-out infinite;
+  }
+  .living-farm-shell[data-motion="running"] .lf-crop-sway,
+  .living-farm-preview[data-motion="running"] .lf-crop-sway {
+    transform-origin: bottom center;
+    animation: lf-crop-sway 5.2s ease-in-out infinite;
+  }
+  .living-farm-shell[data-motion="running"] .lf-crop-sway-alt,
+  .living-farm-preview[data-motion="running"] .lf-crop-sway-alt {
+    transform-origin: bottom center;
+    animation: lf-crop-sway-alt 6.4s ease-in-out infinite;
+  }
+  .living-farm-shell[data-motion="running"] .lf-water-shimmer,
+  .living-farm-preview[data-motion="running"] .lf-water-shimmer {
+    animation: lf-water-flow 9.5s ease-in-out infinite;
+  }
+  .living-farm-shell[data-motion="running"] .lf-bird-1,
+  .living-farm-preview[data-motion="running"] .lf-bird-1 {
+    animation: lf-bird-glide 38s linear -6s infinite;
+  }
+  .living-farm-shell[data-motion="running"] .lf-bird-2,
+  .living-farm-preview[data-motion="running"] .lf-bird-2 {
+    animation: lf-bird-glide 46s linear -24s infinite;
+  }
+  .living-farm-shell[data-motion="running"] .lf-wing,
+  .living-farm-preview[data-motion="running"] .lf-wing {
+    transform-origin: center;
+    animation: lf-wing-flap 1.15s ease-in-out infinite;
+  }
+}
+
+.living-farm-shell ::-webkit-scrollbar-thumb,
+.living-farm-preview ::-webkit-scrollbar-thumb {
+  background: rgba(16, 102, 65, 0.28);
+}
+
+.living-farm-shell ::-webkit-scrollbar-thumb:hover,
+.living-farm-preview ::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 102, 65, 0.48);
+}
+
+.living-farm-shell .lf-hero-glow,
+.living-farm-preview .lf-hero-glow {
+  box-shadow: 0 0 0 1px rgba(134, 239, 172, 0.35), 0 0 28px -8px rgba(74, 222, 128, 0.45);
+}
+
+/* ---- Visual Farm Scenario Simulator Animations (compositor-only, reduced-motion safe) ---- */
+@keyframes sim-channel-flow {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 0% 200%; }
+}
+
+@keyframes sim-water-sheen {
+  0%, 100% { transform: translate3d(-12%, 0, 0); opacity: 0.25; }
+  50% { transform: translate3d(12%, 0, 0); opacity: 0.55; }
+}
+
+@keyframes sim-rain-drop {
+  0% { transform: translate3d(0, -18px, 0); opacity: 0; }
+  20% { opacity: 0.65; }
+  85% { opacity: 0.5; }
+  100% { transform: translate3d(-12px, 140px, 0); opacity: 0; }
+}
+
+@keyframes sim-perc-drop {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  20% { opacity: 0.8; }
+  80% { opacity: 0.6; }
+  100% { transform: translate3d(0, 32px, 0); opacity: 0; }
+}
+
+@keyframes sim-et-rise {
+  0% { transform: translate3d(0, 12px, 0); opacity: 0; }
+  35% { opacity: 0.55; }
+  100% { transform: translate3d(0, -18px, 0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sim-animate-channel {
+    background-size: 100% 200%;
+    animation: sim-channel-flow 2.4s linear infinite;
+  }
+  .sim-animate-sheen {
+    animation: sim-water-sheen 6.5s ease-in-out infinite;
+  }
+  .sim-animate-rain {
+    animation: sim-rain-drop 1.05s linear infinite;
+  }
+  .sim-animate-perc {
+    animation: sim-perc-drop 2.1s ease-in infinite;
+  }
+  .sim-animate-et {
+    animation: sim-et-rise 3.4s ease-out infinite;
+  }
+}
+
+.living-farm-shell[data-motion="paused"] .sim-animate-channel,
+.living-farm-shell[data-motion="paused"] .sim-animate-sheen,
+.living-farm-shell[data-motion="paused"] .sim-animate-rain,
+.living-farm-shell[data-motion="paused"] .sim-animate-perc,
+.living-farm-shell[data-motion="paused"] .sim-animate-et {
+  animation: none !important;
+}
+
+/* ---- AgriSphere Cinematic Startup Intro (compositor-only, ~3.4s max) ---- */
+@keyframes intro-bg-fade-zoom {
+  0% { opacity: 0; transform: scale(1.07); }
+  22% { opacity: 1; }
+  100% { opacity: 1; transform: scale(1.0); }
+}
+
+@keyframes intro-logo-pop {
+  0% { opacity: 0; transform: scale(0.84) translate3d(0, 14px, 0); }
+  100% { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+}
+
+@keyframes intro-stem-draw {
+  0% { stroke-dasharray: 12; stroke-dashoffset: 12; }
+  100% { stroke-dasharray: 12; stroke-dashoffset: 0; }
+}
+
+@keyframes intro-leaf-unfurl-left {
+  0% { opacity: 0; transform: scale(0.4) rotate(14deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes intro-leaf-unfurl-right {
+  0% { opacity: 0; transform: scale(0.4) rotate(-14deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes intro-text-rise {
+  0% { opacity: 0; transform: translate3d(0, 12px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes intro-rule-expand {
+  0% { opacity: 0; transform: scaleX(0.15); }
+  100% { opacity: 1; transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro-bg-zoom {
+    animation: intro-bg-fade-zoom 3.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .intro-logo-pop {
+    opacity: 0;
+    animation: intro-logo-pop 680ms cubic-bezier(0.22, 1, 0.36, 1) 320ms forwards;
+  }
+  .intro-stem-draw {
+    animation: intro-stem-draw 520ms ease-out 560ms both;
+  }
+  .intro-leaf-left {
+    transform-origin: 12px 13px;
+    opacity: 0;
+    animation: intro-leaf-unfurl-left 580ms cubic-bezier(0.22, 1, 0.36, 1) 760ms forwards;
+  }
+  .intro-leaf-right {
+    transform-origin: 12px 11px;
+    opacity: 0;
+    animation: intro-leaf-unfurl-right 580ms cubic-bezier(0.22, 1, 0.36, 1) 920ms forwards;
+  }
+  .intro-wordmark {
+    opacity: 0;
+    animation: intro-text-rise 620ms cubic-bezier(0.22, 1, 0.36, 1) 980ms forwards;
+  }
+  .intro-rule {
+    opacity: 0;
+    animation: intro-rule-expand 520ms cubic-bezier(0.22, 1, 0.36, 1) 1280ms forwards;
+  }
+  .intro-tagline {
+    opacity: 0;
+    animation: intro-text-rise 620ms cubic-bezier(0.22, 1, 0.36, 1) 1420ms forwards;
+  }
+}
+
+/* ---- Shared Flying Birds Animation (Startup Intro + Home Background) ---- */
+@keyframes bird-wing-flap-left {
+  0% { transform: rotate(-18deg) scaleY(0.92); }
+  18% { transform: rotate(16deg) scaleY(0.84); }
+  36% { transform: rotate(-16deg) scaleY(0.94); }
+  54% { transform: rotate(12deg) scaleY(0.88); }
+  74%, 100% { transform: rotate(-6deg) scaleY(0.98); }
+}
+
+@keyframes bird-wing-flap-right {
+  0% { transform: rotate(18deg) scaleY(0.92); }
+  18% { transform: rotate(-16deg) scaleY(0.84); }
+  36% { transform: rotate(16deg) scaleY(0.94); }
+  54% { transform: rotate(-12deg) scaleY(0.88); }
+  74%, 100% { transform: rotate(6deg) scaleY(0.98); }
+}
+
+/* Intro flock trajectories (left→right & higher right→left within ~3.4s window) */
+@keyframes bird-intro-ltr {
+  0% { transform: translate3d(-10vw, 18px, 0) scale(0.9); opacity: 0; }
+  14% { opacity: var(--bird-opacity, 0.65); }
+  55% { transform: translate3d(52vw, -10px, 0) scale(1); opacity: var(--bird-opacity, 0.65); }
+  88% { opacity: calc(var(--bird-opacity, 0.65) * 0.85); }
+  100% { transform: translate3d(108vw, -26px, 0) scale(0.86); opacity: 0; }
+}
+
+@keyframes bird-intro-rtl {
+  0% { transform: translate3d(106vw, 8px, 0) scale(0.88); opacity: 0; }
+  18% { opacity: var(--bird-opacity, 0.42); }
+  62% { transform: translate3d(46vw, -8px, 0) scale(0.96); opacity: var(--bird-opacity, 0.42); }
+  90% { opacity: calc(var(--bird-opacity, 0.42) * 0.75); }
+  100% { transform: translate3d(-8vw, -18px, 0) scale(0.82); opacity: 0; }
+}
+
+/* Home ambient trajectories (3 independent, desynchronized sky paths) */
+@keyframes bird-home-ltr-high {
+  0% { transform: translate3d(-10vw, 14px, 0) scale(0.88); opacity: 0; }
+  6% { opacity: var(--bird-opacity, 0.48); }
+  32% { transform: translate3d(38vw, -10px, 0) scale(1); opacity: var(--bird-opacity, 0.48); }
+  58% { transform: translate3d(82vw, -22px, 0) scale(0.9); opacity: var(--bird-opacity, 0.48); }
+  66% { transform: translate3d(106vw, -28px, 0) scale(0.84); opacity: 0; }
+  100% { transform: translate3d(106vw, -28px, 0) scale(0.84); opacity: 0; }
+}
+
+@keyframes bird-home-rtl-mid {
+  0% { transform: translate3d(106vw, -6px, 0) scale(0.85); opacity: 0; }
+  7% { opacity: var(--bird-opacity, 0.44); }
+  34% { transform: translate3d(56vw, 8px, 0) scale(0.98); opacity: var(--bird-opacity, 0.44); }
+  60% { transform: translate3d(8vw, -8px, 0) scale(0.9); opacity: var(--bird-opacity, 0.44); }
+  68% { transform: translate3d(-10vw, -14px, 0) scale(0.82); opacity: 0; }
+  100% { transform: translate3d(-10vw, -14px, 0) scale(0.82); opacity: 0; }
+}
+
+@keyframes bird-home-ltr-soar {
+  0% { transform: translate3d(-10vw, 6px, 0) scale(0.92); opacity: 0; }
+  8% { opacity: var(--bird-opacity, 0.4); }
+  40% { transform: translate3d(44vw, -18px, 0) scale(1.04); opacity: var(--bird-opacity, 0.4); }
+  74% { transform: translate3d(106vw, -4px, 0) scale(0.88); opacity: 0; }
+  100% { transform: translate3d(106vw, -4px, 0) scale(0.88); opacity: 0; }
+}
+
+.flying-birds-layer .bird-flight {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.bird-wing-left {
+  transform-box: view-box;
+  transform-origin: 30px 15.4px;
+}
+
+.bird-wing-right {
+  transform-box: view-box;
+  transform-origin: 34px 15.4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flying-birds-intro .bird-flight-intro-ltr {
+    animation-name: bird-intro-ltr;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+  }
+  .flying-birds-intro .bird-flight-intro-rtl {
+    animation-name: bird-intro-rtl;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+  }
+  .flying-birds-home .bird-flight-home-ltr-high {
+    animation-name: bird-home-ltr-high;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+  .flying-birds-home .bird-flight-home-rtl-mid {
+    animation-name: bird-home-rtl-mid;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+  .flying-birds-home .bird-flight-home-ltr-soar {
+    animation-name: bird-home-ltr-soar;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+  .flying-birds-layer .bird-wing-left {
+    animation-name: bird-wing-flap-left;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+  .flying-birds-layer .bird-wing-right {
+    animation-name: bird-wing-flap-right;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flying-birds-layer {
+    display: none;
+  }
+}
+
+.living-farm-shell[data-motion="paused"] .flying-birds-home .bird-flight,
+.living-farm-shell[data-motion="paused"] .flying-birds-home .bird-wing-left,
+.living-farm-shell[data-motion="paused"] .flying-birds-home .bird-wing-right,
+.living-farm-preview[data-motion="paused"] .flying-birds-home .bird-flight,
+.living-farm-preview[data-motion="paused"] .flying-birds-home .bird-wing-left,
+.living-farm-preview[data-motion="paused"] .flying-birds-home .bird-wing-right {
+  animation-play-state: paused !important;
+}

@@ -1,0 +1,36 @@
+{
+  "soilMoistureSeries": [
+    { "date": "Mon", "northPlotPct": 62, "southPlotPct": 68, "eastPlotPct": 58, "thresholdPct": 45 },
+    { "date": "Tue", "northPlotPct": 58, "southPlotPct": 66, "eastPlotPct": 55, "thresholdPct": 45 },
+    { "date": "Wed", "northPlotPct": 54, "southPlotPct": 64, "eastPlotPct": 52, "thresholdPct": 45 },
+    { "date": "Thu", "northPlotPct": 50, "southPlotPct": 69, "eastPlotPct": 49, "thresholdPct": 45 },
+    { "date": "Fri", "northPlotPct": 47, "southPlotPct": 68, "eastPlotPct": 46, "thresholdPct": 45 },
+    { "date": "Sat", "northPlotPct": 44, "southPlotPct": 68, "eastPlotPct": 44, "thresholdPct": 45 }
+  ],
+  "schedulesSeed": [
+    {
+      "id": "irr_g1",
+      "farmId": "farm_guntur_01",
+      "fieldName": "Whole Farm",
+      "cropName": "Cotton",
+      "method": "Drip",
+      "scheduledDate": "2026-12-27",
+      "durationMinutes": 90,
+      "estimatedLiters": 24000,
+      "status": "Planned",
+      "reason": "Water condition is low in sample data. Morning watering helps flowering plants."
+    },
+    {
+      "id": "irr_n1",
+      "farmId": "farm_nashik_02",
+      "fieldName": "Whole Farm",
+      "cropName": "Wheat",
+      "method": "Drip",
+      "scheduledDate": "2026-12-29",
+      "durationMinutes": 75,
+      "estimatedLiters": 21000,
+      "status": "Planned",
+      "reason": "Regular light watering during growing stage."
+    }
+  ]
+}

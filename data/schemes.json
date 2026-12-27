@@ -1,0 +1,103 @@
+[
+  {
+    "id": "sch_pmkisan",
+    "code": "PM-KISAN",
+    "name": "Pradhan Mantri Kisan Samman Nidhi",
+    "ministry": "Ministry of Agriculture & Farmers Welfare",
+    "category": "Income Support",
+    "scope": "Central",
+    "summary": "Direct income support transferred to eligible landholding farmer families to meet recurring agricultural input costs.",
+    "keyBenefit": "₹6,000 per year in three equal four-monthly installments via DBT",
+    "eligibility": [
+      "Landholding farmer families with cultivable land registered in state records",
+      "Aadhaar-linked active bank account with completed e-KYC",
+      "Excludes institutional landholders and certain higher-income tax-paying categories"
+    ],
+    "documentsRequired": ["Aadhaar Card", "Land Ownership Record (7/12, Khatauni)", "Bank Passbook (DBT enabled)"],
+    "officialUrl": "https://pmkisan.gov.in/",
+    "applicationMode": "Online portal / CSC Centre"
+  },
+  {
+    "id": "sch_pmfby",
+    "code": "PMFBY",
+    "name": "Pradhan Mantri Fasal Bima Yojana",
+    "ministry": "Ministry of Agriculture & Farmers Welfare",
+    "category": "Crop Insurance",
+    "scope": "Central",
+    "summary": "Crop insurance shielding farmers against yield losses caused by unseasonal rainfall, drought, pests, or localized calamities.",
+    "keyBenefit": "Low farmer premium cap: 2% Kharif, 1.5% Rabi, 5% commercial/horticultural crops",
+    "eligibility": [
+      "Farmers growing notified crops in notified insurance units (owners & tenant farmers)",
+      "Enrollment must be completed before the notified seasonal cut-off date"
+    ],
+    "documentsRequired": ["Aadhaar Card", "Sowing Certificate", "Land Record / Tenancy Proof", "Bank Account Details"],
+    "officialUrl": "https://pmfby.gov.in/",
+    "applicationMode": "PMFBY Portal / Bank / CSC"
+  },
+  {
+    "id": "sch_pmksy",
+    "code": "PMKSY-PDMC",
+    "name": "Per Drop More Crop (Micro Irrigation)",
+    "ministry": "Department of Agriculture & Farmers Welfare",
+    "category": "Irrigation",
+    "scope": "Central",
+    "summary": "Financial assistance to adopt drip and sprinkler micro-irrigation systems for higher water-use efficiency.",
+    "keyBenefit": "Indicative subsidy up to 55% for small & marginal farmers and 45% for others (state norms apply)",
+    "eligibility": [
+      "Farmers owning or leasing agricultural land with a dependable water source",
+      "Must register through the respective state horticulture or agriculture portal"
+    ],
+    "documentsRequired": ["Aadhaar Card", "Land Record (7/12 / RoR)", "Water Source Proof", "Approved Vendor Quotation"],
+    "officialUrl": "https://pmksy.gov.in/",
+    "applicationMode": "State Agriculture / DBT Portal"
+  },
+  {
+    "id": "sch_shc",
+    "code": "SHC",
+    "name": "Soil Health Card Scheme",
+    "ministry": "Ministry of Agriculture & Farmers Welfare",
+    "category": "Soil & Inputs",
+    "scope": "Central",
+    "summary": "Periodic soil testing across macro and micronutrients to guide balanced fertilizer recommendations and soil restoration.",
+    "keyBenefit": "Free/subsidized soil nutrient status card covering 12 soil parameters",
+    "eligibility": [
+      "Open to all Indian farmers through state soil testing laboratories and Krishi Vigyan Kendras"
+    ],
+    "documentsRequired": ["Plot Location / Survey Number", "Farmer Contact & Aadhaar Details"],
+    "officialUrl": "https://soilhealth.dac.gov.in/",
+    "applicationMode": "Local KVK / State Soil Lab"
+  },
+  {
+    "id": "sch_kcc",
+    "code": "KCC",
+    "name": "Kisan Credit Card",
+    "ministry": "Ministry of Finance & NABARD",
+    "category": "Credit & Finance",
+    "scope": "Central",
+    "summary": "Revolving short-term agricultural credit facility for seeds, fertilizers, fuel, and post-harvest working capital needs.",
+    "keyBenefit": "Flexible crop loan limit with interest subvention subject to timely repayment norms",
+    "eligibility": [
+      "Owner cultivators, tenant farmers, oral lessees, and sharecroppers",
+      "Subject to participating bank appraisal and scale-of-finance guidelines"
+    ],
+    "documentsRequired": ["KYC (Aadhaar/PAN)", "Land Holding Documents", "Passport Photo", "Cropping Pattern"],
+    "officialUrl": "https://www.myscheme.gov.in/schemes/kcc",
+    "applicationMode": "Public/Regional Rural Bank Branch / Online"
+  },
+  {
+    "id": "sch_enam",
+    "code": "e-NAM",
+    "name": "National Agriculture Market (e-NAM)",
+    "ministry": "Small Farmers Agribusiness Consortium (SFAC)",
+    "category": "Market Access",
+    "scope": "Central",
+    "summary": "Pan-India electronic trading portal networking existing APMC mandis for transparent price discovery and bidding.",
+    "keyBenefit": "Online competitive bidding across participating mandis with digital payment settlement",
+    "eligibility": [
+      "Any farmer selling produce at an e-NAM-integrated APMC mandi with valid registration"
+    ],
+    "documentsRequired": ["Aadhaar Card", "Bank Account Passbook", "Mobile Number for OTP"],
+    "officialUrl": "https://www.enam.gov.in/",
+    "applicationMode": "e-NAM Portal / Participating APMC"
+  }
+]
