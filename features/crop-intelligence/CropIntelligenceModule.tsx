@@ -32,6 +32,7 @@ interface CropRecItem {
 interface CropRecResponse {
   status: string;
   message?: string;
+  error?: string;
   missingFields?: string[];
   model?: string;
   offlineMetrics?: {
@@ -148,7 +149,19 @@ export function CropIntelligenceModule() {
           rainfall: parseOpt(rainVal),
         }),
       });
-      const data = (await res.json()) as CropRecResponse;
+      const data = (await res.json().catch(() => null)) as CropRecResponse | null;
+      if (!res.ok || !data) {
+        setRecResult({
+          status: "error",
+          error:
+            data?.error ||
+            data?.message ||
+            (isTe
+              ? "పంట సూచన సేవ తాత్కాలికంగా అందుబాటులో లేదు. దయచేసి మళ్లీ ప్రయత్నించండి."
+              : "Unable to run crop recommendation right now. Please try again."),
+        });
+        return;
+      }
       setRecResult(data);
 
       // Persist structured recommendation record so Gemini AI follow-ups have full evidence
@@ -190,6 +203,13 @@ export function CropIntelligenceModule() {
           createdAt,
         });
       }
+    } catch {
+      setRecResult({
+        status: "error",
+        error: isTe
+          ? "నెట్‌వర్క్ లోపం లేదా సర్వర్ స్పందించలేదు. దయచేసి మళ్లీ ప్రయత్నించండి."
+          : "Network error while running crop recommendation. Please check your connection and try again.",
+      });
     } finally {
       setRunning(false);
     }
@@ -332,6 +352,16 @@ export function CropIntelligenceModule() {
         {recResult?.status === "missing_inputs" && (
           <DataNotice tone="warning" title="Missing Required Inputs:">
             {recResult.message} Missing: <strong>{recResult.missingFields?.join(", ")}</strong>.
+          </DataNotice>
+        )}
+
+        {recResult?.status === "error" && (
+          <DataNotice tone="warning" title={isTe ? "లోపం:" : "Recommendation Error:"}>
+            {recResult.error ||
+              recResult.message ||
+              (isTe
+                ? "పంట సూచన సేవ విఫలమైంది. దయచేసి మళ్లీ ప్రయత్నించండి."
+                : "Crop recommendation service failed. Please try again.")}
           </DataNotice>
         )}
 

@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { spawn } from "node:child_process";
-import path from "node:path";
+import { predictTopCrops } from "@/lib/ml/cropRecommender";
 
 interface CropRecInput {
   N?: number | null;
@@ -22,42 +21,6 @@ const REQUIRED_FIELDS: (keyof CropRecInput)[] = [
   "rainfall",
 ];
 
-function runPythonPredictor(payload: Record<string, number>): Promise<Record<string, unknown>> {
-  return new Promise((resolve, reject) => {
-    const scriptPath = path.join(process.cwd(), "ml", "predict_crop.py");
-    const proc = spawn("python", [scriptPath], { cwd: process.cwd() });
-    let stdout = "";
-    let stderr = "";
-
-    const timer = setTimeout(() => {
-      proc.kill();
-      reject(new Error("Crop recommender timed out."));
-    }, 30000);
-
-    proc.stdout.on("data", (d) => (stdout += d.toString()));
-    proc.stderr.on("data", (d) => (stderr += d.toString()));
-    proc.on("error", (err) => {
-      clearTimeout(timer);
-      reject(err);
-    });
-    proc.on("close", (code) => {
-      clearTimeout(timer);
-      if (code !== 0) {
-        reject(new Error(stderr || stdout || `Exit code ${code}`));
-        return;
-      }
-      try {
-        resolve(JSON.parse(stdout));
-      } catch {
-        reject(new Error("Invalid JSON returned from crop recommender."));
-      }
-    });
-
-    proc.stdin.write(JSON.stringify(payload));
-    proc.stdin.end();
-  });
-}
-
 export async function POST(req: NextRequest) {
   try {
     const body = (await req.json()) as CropRecInput;
@@ -65,7 +28,7 @@ export async function POST(req: NextRequest) {
     // NEVER invent missing soil NPK or pH values!
     const missing = REQUIRED_FIELDS.filter((key) => {
       const val = body[key];
-      return val === null || val === undefined || !Number.isFinite(Number(val));
+      return val === null || val === undefined || val === ("" as unknown) || !Number.isFinite(Number(val));
     });
 
     if (missing.length > 0) {
@@ -105,7 +68,7 @@ export async function POST(req: NextRequest) {
       warnings.push(`Temperature (${numericPayload.temperature}°C) is outside typical range.`);
     }
 
-    const result = await runPythonPredictor(numericPayload);
+    const result = predictTopCrops(numericPayload, 3);
 
     return NextResponse.json({
       status: "ok",

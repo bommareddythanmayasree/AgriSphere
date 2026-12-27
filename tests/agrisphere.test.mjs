@@ -227,3 +227,19 @@ test("assistant chatbot enforces strict farming/AgriSphere topic scope", () => {
   assert.match(route, /offTopic:\s*declinedOffTopic/);
   assert.match(route, /Off-topic query declined/);
 });
+
+test("crop recommendation runs purely in Node.js without Python spawn", () => {
+  assert.equal(fs.existsSync(path.resolve("ml/artifacts/crop_recommender.json")), true);
+  const model = JSON.parse(fs.readFileSync(path.resolve("ml/artifacts/crop_recommender.json"), "utf8"));
+  assert.equal(model.numTrees, 200);
+  assert.equal(model.classes.length, 22);
+  assert.deepEqual(model.features, ["N", "P", "K", "temperature", "humidity", "ph", "rainfall"]);
+
+  const route = fs.readFileSync(path.resolve("app/api/crop-recommend/route.ts"), "utf8");
+  assert.match(route, /predictTopCrops/);
+  assert.doesNotMatch(route, /child_process/);
+  assert.doesNotMatch(route, /spawn\(/);
+
+  const ui = fs.readFileSync(path.resolve("features/crop-intelligence/CropIntelligenceModule.tsx"), "utf8");
+  assert.match(ui, /recResult\?\.status === "error"/);
+});
