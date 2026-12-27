@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ChatHistoryItem, generateGeminiFarmReply } from "@/lib/agents/gemini";
-import { runAgriAgentOrchestrator } from "@/lib/agents/orchestrator";
+import { isOffTopicRefusal, runAgriAgentOrchestrator } from "@/lib/agents/orchestrator";
 import {
   AppLanguage,
   CropRecommendationRecord,
@@ -96,22 +96,33 @@ export async function POST(req: NextRequest) {
         agentOutput,
       });
 
+      const declinedOffTopic = isOffTopicRefusal(gemini.text);
+      const agentsConsulted = declinedOffTopic
+        ? agentOutput.agentsConsulted.map((a) => ({
+            ...a,
+            status: "skipped" as const,
+            summary: "Off-topic query declined",
+          }))
+        : agentOutput.agentsConsulted;
+
       return NextResponse.json({
         reply: gemini.text,
         language,
-        agentsConsulted: agentOutput.agentsConsulted,
+        agentsConsulted,
         provenance: {
           origin: "model_prediction",
           source: `Google Gemini (${gemini.model}) + AgriSphere Specialist Agents`,
           timestamp: new Date().toISOString(),
         },
-        uncertaintyNote:
-          language === "te"
-            ? "ఇది AI సహాయక సమాధానం. ముఖ్యమైన రసాయనాలు, రోగ నిర్ధారణ లేదా ఆర్థిక నిర్ణయాల ముందు స్థానిక వ్యవసాయ అధికారిని సంప్రదించండి."
-            : "AI-generated explanation grounded in your farm agents. Confirm consequential chemical, disease, or financial decisions with a local agronomist.",
+        uncertaintyNote: declinedOffTopic
+          ? undefined
+          : language === "te"
+          ? "ఇది AI సహాయక సమాధానం. ముఖ్యమైన రసాయనాలు, రోగ నిర్ధారణ లేదా ఆర్థిక నిర్ణయాల ముందు స్థానిక వ్యవసాయ అధికారిని సంప్రదించండి."
+          : "AI-generated explanation grounded in your farm agents. Confirm consequential chemical, disease, or financial decisions with a local agronomist.",
         providerUsed: "gemini",
         modelUsed: gemini.model,
         fallbackUsed: false,
+        offTopic: declinedOffTopic,
       });
     } catch (err) {
       // Never log raw secrets or API keys — only sanitized error category

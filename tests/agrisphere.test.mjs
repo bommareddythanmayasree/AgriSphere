@@ -204,3 +204,26 @@ test("disease classifier uses extensible multi-model crop registry and persisten
   assert.match(ui, /Retry Analysis/);
   assert.match(ui, /handleRetryAnalysis/);
 });
+
+test("assistant chatbot enforces strict farming/AgriSphere topic scope", () => {
+  const orchestrator = fs.readFileSync(path.resolve("lib/agents/orchestrator.ts"), "utf8");
+  assert.match(orchestrator, /OFF_TOPIC_REPLY_EN/);
+  assert.match(orchestrator, /OFF_TOPIC_REPLY_TE/);
+  assert.match(orchestrator, /confined to farming and AgriSphere topics/);
+  assert.match(orchestrator, /intent:\s*"out_of_scope"/);
+  assert.match(orchestrator, /isOffTopicRefusal/);
+  assert.match(orchestrator, /isGreetingOrHelp/);
+  assert.match(orchestrator, /isLikelyFarmTopic/);
+
+  const gemini = fs.readFileSync(path.resolve("lib/agents/gemini.ts"), "utf8");
+  assert.match(gemini, /STRICT TOPIC SCOPE/);
+  assert.match(gemini, /OFF_TOPIC_REPLY_EN/);
+  assert.match(gemini, /OFF_TOPIC_REPLY_TE/);
+  assert.match(gemini, /DO NOT answer the question/);
+  assert.match(gemini, /agentOutput\.intent === "farm_advice"/);
+
+  const route = fs.readFileSync(path.resolve("app/api/assistant/route.ts"), "utf8");
+  assert.match(route, /isOffTopicRefusal/);
+  assert.match(route, /offTopic:\s*declinedOffTopic/);
+  assert.match(route, /Off-topic query declined/);
+});
